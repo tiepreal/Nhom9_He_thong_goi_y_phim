@@ -12,6 +12,9 @@ Các lệnh sử dụng:
     python main.py experiments                             # chạy toàn bộ thực nghiệm 5 seed cho báo cáo
 """
 import argparse
+import os
+
+os.environ.setdefault("TF_USE_LEGACY_KERAS", "1")
 
 from src.config import CHECKPOINT_DIR, DEFAULT_HPARAMS, FIGURE_DIR, LOG_DIR, SEED
 from src.data import download_data, load_items, load_ratings, load_users

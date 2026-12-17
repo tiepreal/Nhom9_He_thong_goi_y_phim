@@ -124,18 +124,18 @@ def configure_styles(doc):
     _apply_style_font(normal, 13, bold=False, italic=False)
     pf = normal.paragraph_format
     pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    pf.line_spacing = 1.15
+    pf.line_spacing = 1.06
     pf.space_before = Pt(0)
-    pf.space_after = Pt(6)
+    pf.space_after = Pt(3.5)
     pf.first_line_indent = Cm(1.0)
 
     # Heading 1: Tên chương / Mục lớn cấp 1 (CHƯƠNG 1: ..., LỜI MỞ ĐẦU...) - 16pt Bold căn giữa giống mẫu
     h1 = styles["Heading 1"]
     _apply_style_font(h1, 16, bold=True)
     h1.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    h1.paragraph_format.line_spacing = 1.3
-    h1.paragraph_format.space_before = Pt(6)
-    h1.paragraph_format.space_after = Pt(12)
+    h1.paragraph_format.line_spacing = 1.25
+    h1.paragraph_format.space_before = Pt(4)
+    h1.paragraph_format.space_after = Pt(9)
     h1.paragraph_format.first_line_indent = Cm(0)
     h1.paragraph_format.keep_with_next = True
 
@@ -143,9 +143,9 @@ def configure_styles(doc):
     h2 = styles["Heading 2"]
     _apply_style_font(h2, 14, bold=True)
     h2.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    h2.paragraph_format.line_spacing = 1.25
-    h2.paragraph_format.space_before = Pt(10)
-    h2.paragraph_format.space_after = Pt(6)
+    h2.paragraph_format.line_spacing = 1.2
+    h2.paragraph_format.space_before = Pt(8)
+    h2.paragraph_format.space_after = Pt(4)
     h2.paragraph_format.first_line_indent = Cm(0)
     h2.paragraph_format.keep_with_next = True
 
@@ -153,9 +153,9 @@ def configure_styles(doc):
     h3 = styles["Heading 3"]
     _apply_style_font(h3, 13, bold=True)
     h3.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    h3.paragraph_format.line_spacing = 1.2
-    h3.paragraph_format.space_before = Pt(8)
-    h3.paragraph_format.space_after = Pt(4)
+    h3.paragraph_format.line_spacing = 1.15
+    h3.paragraph_format.space_before = Pt(6)
+    h3.paragraph_format.space_after = Pt(3)
     h3.paragraph_format.first_line_indent = Cm(0)
     h3.paragraph_format.keep_with_next = True
 
@@ -165,23 +165,23 @@ def configure_styles(doc):
         _apply_style_font(st, 12, bold=False, italic=True)
         st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
         st.paragraph_format.first_line_indent = Cm(0)
-        st.paragraph_format.line_spacing = 1.15
-        st.paragraph_format.space_before = Pt(3)
-        st.paragraph_format.space_after = Pt(10)
+        st.paragraph_format.line_spacing = 1.12
+        st.paragraph_format.space_before = Pt(2)
+        st.paragraph_format.space_after = Pt(6)
 
     # Định dạng đẹp cho các style Mục lục & Danh mục hình/bảng của Word
-    for toc_name, bld, ind_cm, sb, sa in (
-        ("TOC 1", True, 0.0, 6, 4),
-        ("TOC 2", False, 0.65, 2, 3),
-        ("TOC 3", False, 1.3, 1, 2),
-        ("table of figures", False, 0.0, 2, 4),
+    for toc_name, bld, ind_cm, sb, sa, ls in (
+        ("TOC 1", True, 0.0, 3.5, 1.5, 1.12),
+        ("TOC 2", False, 0.65, 1.0, 1.0, 1.10),
+        ("TOC 3", False, 1.3, 0.5, 1.0, 1.08),
+        ("table of figures", False, 0.0, 1.0, 2.0, 1.12),
     ):
         st = styles[toc_name] if toc_name in styles else styles.add_style(toc_name, WD_STYLE_TYPE.PARAGRAPH)
         _apply_style_font(st, 13, bold=bld, italic=False)
         st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
         st.paragraph_format.first_line_indent = Cm(0)
         st.paragraph_format.left_indent = Cm(ind_cm)
-        st.paragraph_format.line_spacing = 1.3
+        st.paragraph_format.line_spacing = ls
         st.paragraph_format.space_before = Pt(sb)
         st.paragraph_format.space_after = Pt(sa)
 
@@ -218,8 +218,8 @@ def add_unnumbered_title(doc, text, page_break=True):
     p = doc.add_paragraph(style="Normal")
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.first_line_indent = Cm(0)
-    p.paragraph_format.space_before = Pt(6)
-    p.paragraph_format.space_after = Pt(12)
+    p.paragraph_format.space_before = Pt(4)
+    p.paragraph_format.space_after = Pt(8)
     r = p.add_run(text)
     set_run_font(r, "Times New Roman", 16, bold=True)
     return p
@@ -239,10 +239,10 @@ def add_h3(doc, text):
     return p
 
 
-def add_para(doc, text, bold_prefix=None, indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY, space_after=6):
+def add_para(doc, text, bold_prefix=None, indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY, space_after=3.5):
     p = doc.add_paragraph(style="Normal")
     p.alignment = align
-    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.line_spacing = 1.06
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.first_line_indent = Cm(1.0) if indent else Cm(0)
     if bold_prefix:
@@ -257,10 +257,10 @@ def add_bullet(doc, bold_lead, text):
     """Gạch đầu dòng gạch ngang '–' thụt lề chuẩn giống hệt mẫu BTL_TTNT HaUI."""
     p = doc.add_paragraph(style="Normal")
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.line_spacing = 1.06
     p.paragraph_format.left_indent = Cm(1.1)
     p.paragraph_format.first_line_indent = Cm(-0.55)
-    p.paragraph_format.space_after = Pt(4.5)
+    p.paragraph_format.space_after = Pt(2.8)
     r0 = p.add_run("–  ")
     set_run_font(r0, "Times New Roman", 13, bold=False)
     if bold_lead:
@@ -356,16 +356,16 @@ def add_omml_equation(doc, omath_inner_xml, eq_num=None):
     p0 = c0.paragraphs[0]
     p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p0.paragraph_format.first_line_indent = Cm(0)
-    p0.paragraph_format.space_before = Pt(4)
-    p0.paragraph_format.space_after = Pt(4)
+    p0.paragraph_format.space_before = Pt(2.5)
+    p0.paragraph_format.space_after = Pt(2.5)
     omath_el = parse_xml(f"<m:oMathPara {M_NS}><m:oMath>{omath_inner_xml}</m:oMath></m:oMathPara>")
     p0._p.append(omath_el)
 
     p1 = c1.paragraphs[0]
     p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p1.paragraph_format.first_line_indent = Cm(0)
-    p1.paragraph_format.space_before = Pt(4)
-    p1.paragraph_format.space_after = Pt(4)
+    p1.paragraph_format.space_before = Pt(2.5)
+    p1.paragraph_format.space_after = Pt(2.5)
     if eq_num:
         r1 = p1.add_run(f"({eq_num})")
         set_run_font(r1, "Times New Roman", 13, bold=False)
@@ -374,13 +374,13 @@ def add_omml_equation(doc, omath_inner_xml, eq_num=None):
 # ==========================================================================
 # HÌNH ẢNH, BẢNG BIỂU, MÃ NGUỒN & CÁC TRƯỜNG MỤC LỤC TỰ ĐỘNG
 # ==========================================================================
-def add_figure(doc, img_path, caption_text, width_cm=14.6):
+def add_figure(doc, img_path, caption_text, width_cm=13.8):
     img_path = Path(img_path)
     p_img = doc.add_paragraph(style="Normal")
     p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_img.paragraph_format.first_line_indent = Cm(0)
-    p_img.paragraph_format.space_before = Pt(6)
-    p_img.paragraph_format.space_after = Pt(3)
+    p_img.paragraph_format.space_before = Pt(4)
+    p_img.paragraph_format.space_after = Pt(2)
     p_img.paragraph_format.keep_with_next = True
     p_img.add_run().add_picture(str(img_path), width=Cm(width_cm))
 
@@ -409,8 +409,8 @@ def add_styled_table(doc, headers, rows, caption_text, col_widths_cm=None, align
     ))
     tblPr.append(parse_xml(
         f'<w:tblCellMar {nsdecls("w")}>'
-        '  <w:top w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/>'
-        '  <w:left w:w="105" w:type="dxa"/><w:right w:w="105" w:type="dxa"/>'
+        '  <w:top w:w="62" w:type="dxa"/><w:bottom w:w="62" w:type="dxa"/>'
+        '  <w:left w:w="85" w:type="dxa"/><w:right w:w="85" w:type="dxa"/>'
         "</w:tblCellMar>"
     ))
 
@@ -429,9 +429,10 @@ def add_styled_table(doc, headers, rows, caption_text, col_widths_cm=None, align
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.first_line_indent = Cm(0)
-        p.paragraph_format.line_spacing = 1.1
+        p.paragraph_format.line_spacing = 1.05
         p.paragraph_format.space_before = Pt(2)
         p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.keep_with_next = True
         r = p.add_run(str(h_text))
         set_run_font(r, "Times New Roman", font_pt, bold=True)
 
@@ -452,6 +453,8 @@ def add_styled_table(doc, headers, rows, caption_text, col_widths_cm=None, align
             p.paragraph_format.line_spacing = 1.1
             p.paragraph_format.space_before = Pt(2)
             p.paragraph_format.space_after = Pt(2)
+            if i == len(rows) - 1:
+                p.paragraph_format.keep_with_next = True
             s_val = str(val)
             is_bold = s_val.startswith("**") and s_val.endswith("**")
             if is_bold:

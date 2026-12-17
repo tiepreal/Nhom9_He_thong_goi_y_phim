@@ -2,9 +2,13 @@
 __pycache__/
 *.pyc
 .venv/
+.venv*/
 venv/
 env/
 *.egg-info/
+
+# Word lock files
+~$*
 
 # Data (tải bằng: python main.py download)
 data/*
